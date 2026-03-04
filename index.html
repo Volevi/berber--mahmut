@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Berber Mahmut – Ümraniye, İstanbul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+      --dark: #0D0D0D;
+      --dark2: #141414;
+      --dark3: #1E1B16;
+      --cream: #F5EDD9;
+      --text-muted: #888;
+      --red: #8B1A1A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        linear-gradient(180deg, #0D0D0D 0%, #1a1208 50%, #0D0D0D 100%);
+    }
+
+    /* Decorative scissor lines */
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-deco::before, .hero-deco::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(201,168,76,0.08);
+    }
+    .hero-deco::before {
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-deco::after {
+      width: 900px; height: 900px;
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 2px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--cream);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px auto;
+      width: 280px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-divider::before, .hero-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(245,237,217,0.6);
+      letter-spacing: 1px;
+      max-width: 420px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border: 1px solid rgba(245,237,217,0.3);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--dark3);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 160px;
+      max-width: 260px;
+      padding: 32px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ── SECTION BASE ── */
+    section { position: relative; z-index: 1; }
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 80px 24px; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 20px 0 40px;
+    }
+
+    /* ── HIZMETLER ── */
+    #hizmetler { background: var(--dark2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+      margin-top: 48px;
+    }
+
+    .service-card {
+      background: var(--dark3);
+      padding: 40px 28px;
+      text-align: center;
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .service-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ── HAKKINDA ── */
+    #hakkinda {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark3) 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-visual-inner {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-visual-inner::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px; right: -8px; bottom: -8px;
+      border: 1px solid rgba(201,168,76,0.1);
+      z-index: -1;
+    }
+
+    .barber-pole {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .pole-stripe {
+      width: 12px;
+      height: 90px;
+      border-radius: 6px;
+      animation: stripeScroll 2s linear infinite;
+    }
+    .pole-stripe:nth-child(1) { background: linear-gradient(180deg, #fff 0%, var(--red) 33%, #fff 66%, var(--red) 100%); }
+    .pole-stripe:nth-child(2) { background: linear-gradient(180deg, var(--red) 0%, #fff 33%, var(--red) 66%, #fff 100%); animation-delay: -0.5s; }
+    .pole-stripe:nth-child(3) { background: linear-gradient(180deg, #fff 0%, var(--red) 33%, #fff 66%, var(--red) 100%); animation-delay: -1s; }
+
+    @keyframes stripeScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 60px; }
+    }
+
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+    .about-quote-mark { color: var(--gold); font-size: 3rem; line-height: 0; vertical-align: -12px; }
+
+    .about-text {
+      font-size: 1rem;
+      color: rgba(245,237,217,0.75);
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .about-feature-icon {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .about-feature-text {
+      font-size: 0.88rem;
+      color: rgba(245,237,217,0.7);
+      line-height: 1.5;
+    }
+
+    /* ── YORUMLAR ── */
+    #yorumlar { background: var(--dark2); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .review-card {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 32px 28px;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .review-card:hover { border-color: rgba(201,168,76,0.3); }
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px; right: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: rgba(245,237,217,0.75);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+    .review-time { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ── ÇALIŞMA SAATLERİ ── */
+    #saatler { background: var(--dark); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .hours-table {
+      margin-top: 40px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day {
+      font-size: 0.88rem;
+      color: rgba(245,237,217,0.7);
+      letter-spacing: 1px;
+    }
+    .hours-time {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .hours-closed {
+      color: var(--text-muted);
+    }
+    .hours-today {
+      background: rgba(201,168,76,0.06);
+      padding: 14px 16px;
+      margin: 0 -16px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .contact-block {
+      margin-top: 40px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-value {
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+    .contact-value a { color: var(--cream); text-decoration: none; }
+    .contact-value a:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark3);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+    .footer-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* ── WHATSAPP BUTTON ── */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 14px 24px 14px 18px;
+      border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2.5s infinite;
+    }
+    .whatsapp-fab:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+    }
+    .whatsapp-fab svg { width: 26px; height: 26px; flex-shrink: 0; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.35); }
+      50% { box-shadow: 0 8px 48px rgba(37,211,102,0.55); }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .about-grid, .hours-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Berber Mahmut</div>
+  <ul class="nav-links">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#hakkinda">Hakkında</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#saatler">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco"></div>
+
+  <div class="hero-badge">✦ Ümraniye, İstanbul ✦</div>
+
+  <h1 class="hero-title">
+    Berber<br/>
+    <span>Mahmut</span>
+  </h1>
+
+  <div class="hero-divider">
+    <div class="hero-divider-icon">✂</div>
+  </div>
+
+  <p class="hero-sub">20 yıllık ustalık deneyimi ile saç ve sakal bakımında güven veren isim</p>
+
+  <div class="hero-cta">
+    <a href="https://wa.me/905377089185" class="btn-primary" target="_blank">WhatsApp ile Randevu Al</a>
+    <a href="#hizmetler" class="btn-outline">Hizmetleri Keşfet</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Yıllık Deneyim</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.7</div>
+    <div class="stat-label">Google Puanı</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">112</div>
+    <div class="stat-label">Mutlu Müşteri</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">%100</div>
+    <div class="stat-label">Memnuniyet</div>
+  </div>
+</div>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="section-inner">
+    <div class="section-label">Ne Sunuyoruz</div>
+    <h2 class="section-title">Hizmetlerimiz</h2>
+    <div class="gold-line"></div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Saç Kesimi</div>
+        <div class="service-price">₺250</div>
+        <div class="service-desc">Klasik & modern kesim seçenekleri</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🪒</span>
+        <div class="service-name">Sakal Tıraşı</div>
+        <div class="service-price">₺150</div>
+        <div class="service-desc">Düzgün şekillendirme ve jilet tıraşı</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💈</span>
+        <div class="service-name">Saç + Sakal</div>
+        <div class="service-price">₺350</div>
+        <div class="service-desc">Tam kombo paket</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👦</span>
+        <div class="service-name">Çocuk Tıraşı</div>
+        <div class="service-price">₺200</div>
+        <div class="service-desc">0–12 yaş arası</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔥</span>
+        <div class="service-name">Ense Alımı</div>
+        <div class="service-price">₺75</div>
+        <div class="service-desc">Hızlı bakım ve şekillendirme</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💆</span>
+        <div class="service-name">Yüz Maskesi</div>
+        <div class="service-price">₺100</div>
+        <div class="service-desc">Derin cilt bakımı</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKINDA -->
+<section id="hakkinda">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-visual">
+        <div class="about-visual-inner">
+          <div class="barber-pole">
+            <div class="pole-stripe"></div>
+            <div class="pole-stripe"></div>
+            <div class="pole-stripe"></div>
+          </div>
+          <div class="about-quote">
+            <span class="about-quote-mark">"</span>
+            Kimseyi üzmem, herkese değer veririm.
+            <span class="about-quote-mark">"</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.8rem; margin-top:16px; letter-spacing:2px; text-transform:uppercase;">— Berber Mahmut</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Ustanızla Tanışın</div>
+        <h2 class="section-title">20 Yıllık <em>Usta</em> Eller</h2>
+        <div class="gold-line"></div>
+        <p class="about-text">
+          Berber Mahmut, Ümraniye'nin kalbinde 20 yılı aşkın süredir hizmet veren, müşterilerine sadece bir tıraş değil, samimi bir deneyim sunan usta bir berberdir. Tuzla'dan İstanbul'un dört bir yanından müşterileri, onun elinin emeğine ve samimiyet dolu sohbetine özellikle gelir.
+        </p>
+        <p class="about-text" style="margin-top:12px;">
+          Randevu sistemiyle çalışarak kimseyi bekleteyen ve her müşteriye özel ilgi gösteren Mahmut usta, işine olan tutkusuyla adını İstanbul berber kültüründe silinmez bir şekilde yazmıştır.
+        </p>
+
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">✦</div>
+            <div class="about-feature-text">Randevu sistemiyle çalışır</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✦</div>
+            <div class="about-feature-text">Her yaşa uygun hizmet</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✦</div>
+            <div class="about-feature-text">20+ yıl ustalık deneyimi</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✦</div>
+            <div class="about-feature-text">Samimi ve güler yüzlü ortam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YORUMLAR -->
+<section id="yorumlar">
+  <div class="section-inner">
+    <div class="section-label">Müşterilerimiz Ne Diyor</div>
+    <h2 class="section-title">Gerçek <em>Yorumlar</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">20 yıldır tıraş olurum, ustalığı tartışılmaz, esnaflığı bilen, beyefendi ve muhabbeti çok iyidir. Kimseyi üzmez, değer verir. Müşterisini memnun etmek için gereken her isteği özenle yapar.</p>
+        <div class="review-author">
+          <div class="review-avatar">H</div>
+          <div>
+            <div class="review-name">Hamza Kaya</div>
+            <div class="review-time">6 ay önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Tuzla'dan Ümraniye'ye sadece tıraş olmak için geliyorsam sebebi Mahmut abimdir. Elinin emeği, işine olan özeni, sohbetindeki samimiyet ve gönlündeki güzellik her gelişimde kendini hissettiriyor.</p>
+        <div class="review-author">
+          <div class="review-avatar">B</div>
+          <div>
+            <div class="review-name">Birol Özvural</div>
+            <div class="review-time">6 ay önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">1 senedir Mahmut abiden başka bir berbere gitmedim. Kendim Ataşehir'de oturuyorum ama Ümraniye'ye gelip Mahmut abiye tıraş oluyorum. Kibar, güler yüzlü bir insandır.</p>
+        <div class="review-author">
+          <div class="review-avatar">B</div>
+          <div>
+            <div class="review-name">Begench Chalyyev</div>
+            <div class="review-time">8 ay önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">5-6 yıldır tek tercihim. Kadri'nin tavsiyesi ile gitmeye başladım ve hiç pişman olmadım. Her seferinde mükemmel bir hizmet alıyorum.</p>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Cankat</div>
+            <div class="review-time">1 ay önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Oğlumu çocuk tıraşı yapmaya götürdüm, çok memnun kaldık. Çocuklarla ilgilenme biçimi gerçekten takdire şayan. Kesinlikle tavsiye ederim.</p>
+        <div class="review-author">
+          <div class="review-avatar">B</div>
+          <div>
+            <div class="review-name">Bengüsu Coşkun</div>
+            <div class="review-time">1 ay önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(201,168,76,0.04);border-color:rgba(201,168,76,0.2);">
+        <div style="font-size:2.5rem;margin-bottom:12px;">★</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700;">4.7 / 5</div>
+        <div style="color:var(--text-muted);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-top:8px;">112 Google Yorumu</div>
+        <a href="https://maps.app.goo.gl/ZPhvGBQ1oBgFNJBC9" target="_blank" style="margin-top:20px;color:var(--gold);font-size:0.82rem;letter-spacing:1px;text-decoration:underline;text-underline-offset:4px;">Tüm yorumları gör →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAATLER & İLETİŞİM -->
+<section id="saatler">
+  <div class="section-inner">
+    <div class="hours-grid">
+      <div>
+        <div class="section-label">Ne Zaman Gelirsiniz</div>
+        <h2 class="section-title">Çalışma <em>Saatleri</em></h2>
+        <div class="gold-line"></div>
+
+        <div class="hours-table">
+          <div class="hours-row">
+            <span class="hours-day">Pazartesi</span>
+            <span class="hours-time">09:00 – 22:00</span>
+          </div>
+          <div class="hours-row hours-today">
+            <span class="hours-day" style="color:var(--cream);font-weight:600;">Salı <span style="font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-left:8px;">Bugün</span></span>
+            <span class="hours-time">09:00 – 22:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Çarşamba</span>
+            <span class="hours-time">09:00 – 22:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Perşembe</span>
+            <span class="hours-time">09:00 – 22:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Cuma</span>
+            <span class="hours-time">09:00 – 22:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Cumartesi</span>
+            <span class="hours-time">09:00 – 23:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Pazar</span>
+            <span class="hours-time hours-closed">Kapalı</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Bize Ulaşın</div>
+        <h2 class="section-title">İletişim</h2>
+        <div class="gold-line"></div>
+
+        <div class="contact-block">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Adres</div>
+              <div class="contact-value">Yamanevler, Bıldırcın Sokağı No:3<br/>34768 Ümraniye / İstanbul</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Telefon</div>
+              <div class="contact-value"><a href="tel:+905377089185">+90 537 708 91 85</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp ile Randevu</div>
+              <div class="contact-value"><a href="https://wa.me/905377089185" target="_blank">Hemen Mesaj Gönder →</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🗺️</div>
+            <div>
+              <div class="contact-label">Google Haritalar</div>
+              <div class="contact-value"><a href="https://maps.app.goo.gl/ZPhvGBQ1oBgFNJBC9" target="_blank">Yol Tarifi Al →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Berber Mahmut</div>
+  <div class="footer-sub">Ümraniye, İstanbul · Est. 2004</div>
+  <p class="footer-copy">© 2025 Berber Mahmut. Tüm hakları saklıdır.</p>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a class="whatsapp-fab" href="https://wa.me/905377089185?text=Merhaba%20Mahmut%20abi%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+  WhatsApp ile Randevu
+</a>
+
+</body>
+</html>
